@@ -1,4 +1,8 @@
-FROM dunglas/frankenphp:latest
+# Pinned to the PHP minor the locked dependencies support. `latest` moved to
+# PHP 8.6, which lcobucci/jwt 5.6 (via symfony/mercure-bundle) rejects, so
+# `composer install` failed in the entrypoint and the app never started.
+# Bump the PHP minor here together with composer.lock.
+FROM dunglas/frankenphp:1-php8.5
 
 RUN install-php-extensions pdo_pgsql intl zip opcache
 
