@@ -106,7 +106,7 @@ export const CustomersPage = () => <SchemaCrudPage resource={customers} />;
 
 Master-detail documents, sequences, workflows, audit trails and spreadsheet
 export are all supported and all off here. The **nubit-stack skill**
-(`.claude/skills/nubit-stack/`) has a worked example of each, and
+(plugin `nubit-engineering`, [nubitio/agent-skills](https://github.com/nubitio/agent-skills)) has a worked example of each, and
 [nubit-inmobiliaria](https://github.com/nubitio/nubit-inmobiliaria) is a real
 application built on them.
 
@@ -121,9 +121,9 @@ Refresh tokens rotate and are stored hashed (`nubit_refresh_token` table).
 
 ## AI-agent ready
 
-The template ships agent knowledge so coding agents can build features correctly from the first prompt:
+The template ships agent knowledge, plus the org's shared skill, so coding agents can build features correctly from the first prompt:
 
-- **`.claude/skills/nubit-stack/`** — [Agent Skill](https://agentskills.io) (mirrored at `.agents/skills/`): the add-a-resource workflow, field-type mapping, extension points, verification steps and known gotchas.
+- **nubit-stack skill** — in the `nubit-engineering` plugin ([nubitio/agent-skills](https://github.com/nubitio/agent-skills)), for Claude Code, Codex and OpenCode: the add-a-resource workflow, field-type mapping, extension points, verification steps and known gotchas.
 - **`AGENTS.md` / `CLAUDE.md`** — project map, commands and conventions for any agent.
 
 Try it: open the project with your agent and ask *"add a Customers CRUD with name, email and an active flag"*.
