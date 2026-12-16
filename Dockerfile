@@ -26,7 +26,7 @@ ENV SERVER_NAME=:80
 # ---------------------------------------------------------------------------
 # Frontend build: the static SPA in frontend/dist.
 # ---------------------------------------------------------------------------
-FROM node:24-alpine AS frontend_builder
+FROM node:25-alpine AS frontend_builder
 
 WORKDIR /app/frontend
 
