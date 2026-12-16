@@ -45,7 +45,6 @@ status="$(request "$work_dir/login.json" --request POST "$base_url/api/auth/logi
 access_token="$(jq --raw-output '.token' "$work_dir/login.json")"
 refresh_token="$(jq --raw-output '.refreshToken' "$work_dir/login.json")"
 [[ "$access_token" != null && "$refresh_token" != null ]] || { printf 'JSON login omitted tokens\n' >&2; exit 1; }
-printf 'Authorization: Bearer %s\n' "$access_token" >"$work_dir/auth.header"
 
 jq --null-input --arg token "$refresh_token" \
   '{refreshToken: $token, response_mode: "json"}' >"$work_dir/refresh-request.json"
@@ -80,6 +79,20 @@ status="$(request "$work_dir/expired.json" --request POST "$base_url/api/auth/re
   --header 'Content-Type: application/json' --data-binary @"$work_dir/expiry-request.json")"
 [[ "$status" == 401 ]] || { printf 'refresh expiry: expected 401, got %s\n' "$status" >&2; exit 1; }
 
+# An access token ends with its session: the one replaced by the first refresh must be refused, not left to run
+# until it expires.
+status="$(request "$work_dir/replaced.json" --header "Authorization: Bearer $access_token" "$base_url/api/me")"
+[[ "$status" == 401 ]] || { printf 'replaced access token: expected 401, got %s\n' "$status" >&2; exit 1; }
+
+# Every session above is spent (rotated or expired); the rest runs in a fresh one.
+status="$(request "$work_dir/session.json" --request POST "$base_url/api/auth/login" \
+  --header 'Content-Type: application/json' --data-binary @"$work_dir/login-request.json")"
+[[ "$status" == 200 ]] || { printf 'second login: expected 200, got %s\n' "$status" >&2; exit 1; }
+session_token="$(jq --raw-output '.token' "$work_dir/session.json")"
+session_refresh_token="$(jq --raw-output '.refreshToken' "$work_dir/session.json")"
+[[ "$session_token" != null && "$session_refresh_token" != null ]] || { printf 'second login omitted tokens\n' >&2; exit 1; }
+printf 'Authorization: Bearer %s\n' "$session_token" >"$work_dir/auth.header"
+
 mercure_since="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
 docker compose stop mercure >/dev/null
 status="$(request "$work_dir/product.json" --request POST "$base_url/api/products" \
@@ -94,7 +107,7 @@ status="$(request "$work_dir/product-read.json" --header @"$work_dir/auth.header
 docker compose logs --no-color --since "$mercure_since" app >"$work_dir/mercure.log"
 grep --fixed-strings --quiet 'Mercure publish failed' "$work_dir/mercure.log"
 assert_no_secrets "$work_dir/mercure.log" "$password" "$access_token" "$refresh_token" "$rotated_token" \
-  "$rotated_access_token" "$expiry_token" "$expiry_access_token" \
+  "$rotated_access_token" "$expiry_token" "$expiry_access_token" "$session_token" "$session_refresh_token" \
   '!ChangeMe!' '!ChangeThisMercureHubJWTSecretKey!' 'change-me-to-a-random-32-byte-secret!!'
 
 status="$(request "$work_dir/product-delete.json" --request DELETE \
@@ -111,7 +124,8 @@ assert_no_secrets "$work_dir/database.json" '!ChangeMe!' 'change-me-to-a-random-
 docker compose logs --no-color app >"$work_dir/database.log"
 grep --fixed-strings --quiet 'Database readiness check failed' "$work_dir/database.log"
 assert_no_secrets "$work_dir/database.log" "$password" "$access_token" "$refresh_token" "$rotated_token" \
-  "$rotated_access_token" "$expiry_token" "$expiry_access_token" '!ChangeMe!'
+  "$rotated_access_token" "$expiry_token" "$expiry_access_token" "$session_token" "$session_refresh_token" \
+  '!ChangeMe!'
 
 docker compose start database >/dev/null
 for _ in $(seq 1 30); do
