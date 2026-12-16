@@ -135,11 +135,12 @@ src/                  Symfony app: entities, seed command
 config/               security.yaml (firewall), nubit_admin.yaml, api_platform.yaml
 frontend/             Vite + React admin (pnpm)
 compose.yaml          FrankenPHP app + PostgreSQL + Mercure + frontend dev server
+Dockerfile            dev image (default) and production image (`--target prod`)
 ```
 
 ## Production notes
 
-- `frontend && pnpm build` produces a static SPA (`frontend/dist`) — serve it from any static host or from FrankenPHP, with `/api` proxied to the Symfony app.
+- `docker build --target prod --build-arg APP_VERSION=v1.2.3 .` builds the production image: the app without dev dependencies and the built SPA, served from one origin by FrankenPHP (`docker/Caddyfile.prod`), running as `www-data`, with a health check and the version at `/version.txt`. Configuration comes from the environment; migrations are a deploy step (`php bin/console doctrine:migrations:migrate --no-interaction` in a one-off container of the image). A plain `docker build .` still gives the dev image `compose.yaml` uses.
 - Set `cookie_secure: true` (default outside dev), real secrets, and a persistent `MERCURE_JWT_SECRET`.
 - Mercure subscriptions require JWT authorization; anonymous subscriptions are not enabled by the template.
 - Follow the phased [privacy, telemetry, analytics and feature-flag rollout](docs/platform-rollout.md) before enabling external providers.

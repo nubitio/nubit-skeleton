@@ -1,6 +1,6 @@
 # Agent guide — Nubit skeleton
 
-Full-stack admin starter: Symfony 7.4 + API Platform 4 (backend) and React 19
+Full-stack admin starter: Symfony 8.2 + API Platform 4 (backend) and React 19
 + `@nubitio/react-admin` (frontend). CRUD screens are **generated from the API
 docs** — adding a feature means defining a PHP entity, not building UI.
 
