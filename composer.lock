@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "33a449187c1e19963daed98a3f850d65",
+    "content-hash": "d645878027ce9ed11f0444624a870436",
     "packages": [
         {
             "name": "api-platform/core",
@@ -2287,20 +2287,20 @@
         },
         {
             "name": "nubitio/admin-bundle",
-            "version": "v1.3.2",
+            "version": "v1.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nubitio/admin-bundle.git",
-                "reference": "96494d7d90f8db624c908c4402186b50c2cff37e"
+                "reference": "e055e1bba78b735a0e3f69e6b0e6b85b892ef943"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nubitio/admin-bundle/zipball/96494d7d90f8db624c908c4402186b50c2cff37e",
-                "reference": "96494d7d90f8db624c908c4402186b50c2cff37e",
+                "url": "https://api.github.com/repos/nubitio/admin-bundle/zipball/e055e1bba78b735a0e3f69e6b0e6b85b892ef943",
+                "reference": "e055e1bba78b735a0e3f69e6b0e6b85b892ef943",
                 "shasum": ""
             },
             "require": {
-                "api-platform/core": "^4.3.12",
+                "api-platform/core": "^4.3.12 || ^5.0.6",
                 "doctrine/orm": "^3.0",
                 "firebase/php-jwt": "^7.0",
                 "league/flysystem": "^3.0",
@@ -2338,7 +2338,7 @@
                 "symfony/expression-language": "^7.4 || ^8.0",
                 "symfony/http-client": "^7.4 || ^8.0",
                 "symfony/mailer": "^7.4 || ^8.0",
-                "symfony/mercure": "^0.9"
+                "symfony/mercure": "^0.10"
             },
             "suggest": {
                 "monolog/monolog": "Privacy-safe structured log processors when nubit_admin.observability.enabled is true",
@@ -2377,25 +2377,25 @@
                 "issues": "https://github.com/nubitio/nubit-symfony/issues",
                 "source": "https://github.com/nubitio/nubit-symfony"
             },
-            "time": "2026-12-15T19:04:18+00:00",
-            "published-time": "2026-12-15T19:06:43+00:00"
+            "time": "2026-12-16T12:39:50+00:00",
+            "published-time": "2026-12-16T12:41:59+00:00"
         },
         {
             "name": "nubitio/api-platform",
-            "version": "v1.3.2",
+            "version": "v1.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nubitio/api-platform.git",
-                "reference": "4373de36be65239ae35ab1b800bf8ef00c7633ef"
+                "reference": "3c55d055e649428b68e069ce4a6d93db723ae861"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nubitio/api-platform/zipball/4373de36be65239ae35ab1b800bf8ef00c7633ef",
-                "reference": "4373de36be65239ae35ab1b800bf8ef00c7633ef",
+                "url": "https://api.github.com/repos/nubitio/api-platform/zipball/3c55d055e649428b68e069ce4a6d93db723ae861",
+                "reference": "3c55d055e649428b68e069ce4a6d93db723ae861",
                 "shasum": ""
             },
             "require": {
-                "api-platform/core": "^4.3.12",
+                "api-platform/core": "^4.3.12 || ^5.0.6",
                 "doctrine/orm": "^3.0",
                 "doctrine/persistence": "^4.0",
                 "nubitio/platform": "^1.0",
@@ -2438,12 +2438,12 @@
                 "issues": "https://github.com/nubitio/nubit-symfony/issues",
                 "source": "https://github.com/nubitio/nubit-symfony"
             },
-            "time": "2026-12-15T18:56:24+00:00",
-            "published-time": "2026-12-15T19:06:42+00:00"
+            "time": "2026-12-16T11:27:18+00:00",
+            "published-time": "2026-12-16T12:41:58+00:00"
         },
         {
             "name": "nubitio/platform",
-            "version": "v1.3.2",
+            "version": "v1.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nubitio/platform.git",
@@ -2514,7 +2514,7 @@
                 "source": "https://github.com/nubitio/nubit-symfony"
             },
             "time": "2026-12-04T16:34:47+00:00",
-            "published-time": "2026-12-15T19:06:43+00:00"
+            "published-time": "2026-12-16T12:41:58+00:00"
         },
         {
             "name": "nyholm/psr7-server",
