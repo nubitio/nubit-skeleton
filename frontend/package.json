@@ -13,7 +13,7 @@
     "e2e:ui": "playwright test --ui"
   },
   "dependencies": {
-    "@fontsource/inter": "^5.3.0",
+    "@fontsource/inter": "^5.3.2",
     "@fontsource/syne": "^5.3.0",
     "@nubitio/admin": "^2.13.1",
     "@nubitio/core": "^2.13.1",
